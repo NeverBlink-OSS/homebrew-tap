@@ -1,0 +1,52 @@
+name: Update ohi
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    name: Update the formula to the latest release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      pushed: ${{ steps.push.outputs.pushed }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Write the formula and push it
+        id: push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(./update-ohi.sh)
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "ohi ${tag#v}"
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+  verify:
+    name: Install ohi on ${{ matrix.os }}
+    needs: update
+    if: needs.update.outputs.pushed == 'true' || github.event_name != 'schedule'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # GitHub's Linux arm64 runners have no Homebrew
+        os: [macos-15, macos-15-intel, ubuntu-latest]
+    steps:
+      - name: Install and test ohi
+        run: |
+          # The Linux runners keep Homebrew off the PATH
+          [ "$RUNNER_OS" != Linux ] || eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew install neverblink-oss/tap/ohi
+          brew test neverblink-oss/tap/ohi
