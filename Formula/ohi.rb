@@ -5,23 +5,23 @@ class Ohi < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/NeverBlink-OSS/ohi/releases/download/v0.19.2/ohi-macos-arm64.gz"
-      sha256 "7aac6329569e8b70afbfbd584a9281e46f34aa101593ff913963c5aa4a7a8de4"
+      url "https://github.com/NeverBlink-OSS/ohi/releases/download/v0.19.3/ohi-macos-arm64.gz"
+      sha256 "e9375ce4e6775f840405bcb087b30bcec7e669e9d837e26f270d46bd9edc0701"
     end
     on_intel do
-      url "https://github.com/NeverBlink-OSS/ohi/releases/download/v0.19.2/ohi-macos-x86_64.gz"
-      sha256 "0f5f9d26cab2bd2806082930c142c3b664f5ea7b4eddf1945a6361936f3f3e5b"
+      url "https://github.com/NeverBlink-OSS/ohi/releases/download/v0.19.3/ohi-macos-x86_64.gz"
+      sha256 "6f29ca557b6f83aef7e7f202192bbd1a8b9b333eba5680ca32a60f4643398cfc"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/NeverBlink-OSS/ohi/releases/download/v0.19.2/ohi-linux-arm64.gz"
-      sha256 "b85aad7fc827e822f1cabf65e4f0cc4e3f2a814851d18b1209203efb8ca85d87"
+      url "https://github.com/NeverBlink-OSS/ohi/releases/download/v0.19.3/ohi-linux-arm64.gz"
+      sha256 "703e2d4a383ffc03c237a936786477e568b0039ae0a6cd26ee28fdd40ca80be1"
     end
     on_intel do
-      url "https://github.com/NeverBlink-OSS/ohi/releases/download/v0.19.2/ohi-linux-x86_64.gz"
-      sha256 "97de987ae0340e29f18c21804b0a9de6612a7fef06a30925c99f3b36ba4db80e"
+      url "https://github.com/NeverBlink-OSS/ohi/releases/download/v0.19.3/ohi-linux-x86_64.gz"
+      sha256 "45c98f493ffe29e261c2124583fff9e199bd0e4e1894f46d82661bbf424ded27"
     end
   end
 
